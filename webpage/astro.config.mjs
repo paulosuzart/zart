@@ -101,6 +101,14 @@ export default defineConfig({
           autogenerate: { directory: "docs/admin" },
         },
 
+        // ── Integrations ───────────────────────────────────────
+        {
+          label: "Integrations",
+          items: [
+            { label: "AutoAgents (zart-autoagents)", link: "/docs/integrations/autoagents" },
+          ],
+        },
+
         // ── Examples ───────────────────────────────────────────
         {
           label: "Examples",
@@ -113,6 +121,7 @@ export default defineConfig({
             { label: "Sleep", link: "/docs/examples/sleep" },
             { label: "Retry Simulation", link: "/docs/examples/retry-simulation" },
             { label: "AutoAgents LLM Agent", link: "/docs/examples/autoagents-agent" },
+            { label: "AutoAgents Durable ReAct", link: "/docs/examples/autoagents-durable" },
             { label: "Scheduler-Only", link: "/docs/examples/scheduler-only" },
           ],
         },
