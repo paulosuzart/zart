@@ -205,11 +205,11 @@ async def checkout(order_id: str) -> str:
 
 ### TypeScript (Effect v4)
 
-TypeScript / Effect v4 bindings (`@zart/effect`), powered by `napi-rs` and Tokio — see [bindings/typescript/README.md](bindings/typescript/README.md) for setup, step/error patterns, and examples.
+TypeScript / Effect v4 bindings (`zart-ts`), powered by `napi-rs` and Tokio — see [bindings/typescript/README.md](bindings/typescript/README.md) for setup, step/error patterns, and examples.
 
 ```ts
 import { Effect } from "effect";
-import { Zart } from "@zart/effect";
+import { Zart } from "zart-ts";
 
 const chargeCard = Zart.step(
 	"charge-card",
@@ -236,7 +236,7 @@ const checkout = Zart.durable("checkout", (orderId: string) =>
 | `crates/zart-api` | `zart-api` | HTTP API for external event delivery & admin |
 | `crates/zart-macros` | `zart-macros` | Procedural macros (`#[zart_step]`, `#[zart_durable]`) |
 | `bindings/python` | `zart` | Python 3.15 bindings (PyO3 + Tokio) — [Python README](bindings/python/README.md) |
-| `bindings/typescript` | `@zart/effect` | TypeScript / Effect v4 bindings (napi-rs + Tokio) — [TypeScript README](bindings/typescript/README.md) |
+| `bindings/typescript` | `zart-ts` | TypeScript / Effect v4 bindings (napi-rs + Tokio) — [TypeScript README](bindings/typescript/README.md) |
 
 ## Architecture
 

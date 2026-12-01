@@ -86,7 +86,7 @@ async def send_welcome_email(data: dict) -> dict:
 
 ```ts
 import { Effect, Schema } from "effect";
-import { Zart } from "@zart/effect";
+import { Zart } from "zart-ts";
 
 const WelcomeEmailInput = Schema.Struct({
   userId: Schema.String,
@@ -374,7 +374,7 @@ async def scheduled_greeting(data: dict) -> str:
 <TabItem label="TypeScript">
 
 ```ts
-// In @zart/effect, schedule delayed execution using Zart.sleep / Zart.sleepUntil inside Zart.durable:
+// In zart-ts, schedule delayed execution using Zart.sleep / Zart.sleepUntil inside Zart.durable:
 const scheduledGreeting = Zart.durable(
   "scheduled-greeting",
   (data: { name: string }) =>

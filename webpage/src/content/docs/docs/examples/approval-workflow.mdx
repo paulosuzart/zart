@@ -150,7 +150,7 @@ async def process_approved(resource: str, requester: str) -> str:
 
 ```ts
 import { Effect } from "effect";
-import { Zart } from "@zart/effect";
+import { Zart } from "zart-ts";
 
 const validateRequest = Zart.step(
   "validate-request",
@@ -345,7 +345,7 @@ print(f"Decision: {output.decision} by {output.reviewer}")
 <TabItem label="TypeScript">
 
 ```ts
-import { DurableScheduler } from "@zart/effect";
+import { DurableScheduler } from "zart-ts";
 
 const scheduler = yield* DurableScheduler.fromBackend(backend);
 const executionId = "approval-demo-1";

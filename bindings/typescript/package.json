@@ -1,11 +1,29 @@
 {
-	"name": "@zart/effect",
-	"version": "0.1.0",
-	"private": true,
+	"name": "zart-ts",
+	"version": "0.3.0",
+	"description": "TypeScript / Effect v4 bindings for the Zart durable execution framework",
 	"license": "MIT",
 	"type": "module",
 	"main": "./dist/index.js",
 	"types": "./dist/index.d.ts",
+	"files": [
+		"dist",
+		"index.js",
+		"index.d.ts"
+	],
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/paulosuzart/zart.git",
+		"directory": "bindings/typescript"
+	},
+	"homepage": "https://zart.run",
+	"bugs": {
+		"url": "https://github.com/paulosuzart/zart/issues"
+	},
+	"publishConfig": {
+		"access": "public",
+		"provenance": true
+	},
 	"scripts": {
 		"build:native": "napi build --platform --release",
 		"build": "tsc -p tsconfig.build.json",
@@ -20,7 +38,20 @@
 	},
 	"napi": {
 		"name": "zart-ts",
-		"binaryName": "zart-ts"
+		"binaryName": "zart-ts",
+		"package": {
+			"name": "zart-ts"
+		},
+		"triples": {
+			"defaults": false,
+			"additional": [
+				"x86_64-unknown-linux-gnu",
+				"aarch64-unknown-linux-gnu",
+				"x86_64-apple-darwin",
+				"aarch64-apple-darwin",
+				"x86_64-pc-windows-msvc"
+			]
+		}
 	},
 	"dependencies": {
 		"effect": "^4.1.4"

@@ -1,6 +1,6 @@
 # Zart TypeScript Bindings
 
-TypeScript ([Effect v4](https://effect.website/)) bindings (`@zart/effect`) for the [Zart](../../README.md) durable execution framework, powered by `napi-rs` and Tokio.
+TypeScript ([Effect v4](https://effect.website/)) bindings (`zart-ts`) for the [Zart](../../README.md) durable execution framework, powered by `napi-rs` and Tokio.
 
 ## Prerequisites
 
@@ -31,7 +31,7 @@ import {
 	PgBackend,
 	WorkerBuilder,
 	Zart,
-} from "@zart/effect";
+} from "zart-ts";
 
 const OrderInput = Schema.Struct({
 	orderId: Schema.String,
@@ -113,7 +113,7 @@ await Effect.runPromise(main);
 ### Recurring Durable Workflows
 
 ```ts
-import { OverlapPolicy, Recurrence, WorkerBuilder } from "@zart/effect";
+import { OverlapPolicy, Recurrence, WorkerBuilder } from "zart-ts";
 
 const worker = (yield* WorkerBuilder.fromBackend(backend))
 	.registerRecurringDurable(myWorkflow, {

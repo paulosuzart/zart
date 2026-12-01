@@ -85,7 +85,7 @@ const rsBlocks = allBlocks.filter((b) => b.lang === "rust" || b.lang === "rs");
 
 let failures = 0;
 
-// 1. TypeScript validation against @zart/effect & effect v4 (grouped per page so multi-step tutorials share declarations)
+// 1. TypeScript validation against zart-ts & effect v4 (grouped per page so multi-step tutorials share declarations)
 if (tsBlocks.length > 0) {
   const checkDir = join(tsBindingDir, ".snippet-check");
   rmSync(checkDir, { recursive: true, force: true });
@@ -114,7 +114,7 @@ if (tsBlocks.length > 0) {
 
       for (const b of blocks) {
         const lines = b.code
-          .replace(/from\s+["']@zart\/effect["']/g, `from "../ts/src/index.js"`)
+          .replace(/from\s+["']zart-ts["']/g, `from "../ts/src/index.js"`)
           .replace(/from\s+["']\.\.\/dist\/index\.js["']/g, `from "../ts/src/index.js"`)
           .split("\n");
 

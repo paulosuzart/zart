@@ -332,7 +332,7 @@ wheels = [
 ]
 
 [[package]]
-name = "zart"
+name = "zart-py"
 version = "0.3.0"
 source = { editable = "." }
 

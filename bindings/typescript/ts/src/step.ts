@@ -97,7 +97,7 @@ export interface StepOptions<A, E> {
 	readonly trx?: boolean;
 }
 
-export const StepMeta: unique symbol = Symbol.for("@zart/effect/StepMeta");
+export const StepMeta: unique symbol = Symbol.for("zart-ts/StepMeta");
 
 export interface StepMetaData<A, E> {
 	readonly spec: NativeStepSpec;
