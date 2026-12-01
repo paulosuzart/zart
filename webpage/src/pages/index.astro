@@ -1807,7 +1807,7 @@ import { ZART_VERSION } from "../lib/version";
           <!-- Agents (TypeScript) -->
           <div class="hero-code-variant" data-variant="agents" data-lang="typescript">
             <pre><code><span class="kw">import</span> &#123; Effect &#125; <span class="kw">from</span> <span class="str">"effect"</span>;
-<span class="kw">import</span> &#123; <span class="ty">Retry</span>, <span class="ty">Zart</span> &#125; <span class="kw">from</span> <span class="str">"@zart/effect"</span>;
+<span class="kw">import</span> &#123; <span class="ty">Retry</span>, <span class="ty">Zart</span> &#125; <span class="kw">from</span> <span class="str">"zart-ts"</span>;
 
 <span class="kw">const</span> <span class="fn">extractCity</span> = Zart.<span class="fn">step</span>(
   <span class="str">"extract"</span>,
@@ -1879,7 +1879,7 @@ import { ZART_VERSION } from "../lib/version";
           <!-- Payments (TypeScript) -->
           <div class="hero-code-variant" data-variant="payments" data-lang="typescript">
             <pre><code><span class="kw">import</span> &#123; Effect &#125; <span class="kw">from</span> <span class="str">"effect"</span>;
-<span class="kw">import</span> &#123; <span class="ty">Zart</span> &#125; <span class="kw">from</span> <span class="str">"@zart/effect"</span>;
+<span class="kw">import</span> &#123; <span class="ty">Zart</span> &#125; <span class="kw">from</span> <span class="str">"zart-ts"</span>;
 
 <span class="kw">const</span> <span class="fn">deductBalance</span> = Zart.<span class="fn">step</span>(<span class="str">"deduct"</span>, (order: <span class="ty">Order</span>) =&gt;
   Effect.<span class="fn">gen</span>(<span class="kw">function*</span> () &#123;
@@ -1954,7 +1954,7 @@ import { ZART_VERSION } from "../lib/version";
           <!-- Onboarding (TypeScript) -->
           <div class="hero-code-variant" data-variant="onboarding" data-lang="typescript">
             <pre><code><span class="kw">import</span> &#123; Effect &#125; <span class="kw">from</span> <span class="str">"effect"</span>;
-<span class="kw">import</span> &#123; <span class="ty">Retry</span>, <span class="ty">Zart</span> &#125; <span class="kw">from</span> <span class="str">"@zart/effect"</span>;
+<span class="kw">import</span> &#123; <span class="ty">Retry</span>, <span class="ty">Zart</span> &#125; <span class="kw">from</span> <span class="str">"zart-ts"</span>;
 
 <span class="kw">const</span> <span class="fn">sendWelcome</span> = Zart.<span class="fn">step</span>(<span class="str">"welcome"</span>, (email: <span class="ty">string</span>) =&gt;
   mailer.<span class="fn">send</span>(email, <span class="str">"Welcome!"</span>),
@@ -2381,7 +2381,7 @@ import { ZART_VERSION } from "../lib/version";
       <!-- TypeScript (Effect v4) tab -->
       <div class="tab-panel" id="tab-typescript">
         <pre><code><span class="kw">import</span> &#123; Effect &#125; <span class="kw">from</span> <span class="str">"effect"</span>;
-<span class="kw">import</span> &#123; <span class="ty">Retry</span>, <span class="ty">Zart</span> &#125; <span class="kw">from</span> <span class="str">"@zart/effect"</span>;
+<span class="kw">import</span> &#123; <span class="ty">Retry</span>, <span class="ty">Zart</span> &#125; <span class="kw">from</span> <span class="str">"zart-ts"</span>;
 
 <span class="cmt">// Define each step with retries and optional atomic Postgres transaction</span>
 <span class="kw">const</span> <span class="fn">sendWelcome</span> = Zart.<span class="fn">step</span>(

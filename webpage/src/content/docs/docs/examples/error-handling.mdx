@@ -155,7 +155,7 @@ async def charge_card(account_id: str, amount: float) -> PaymentResult:
 
 ```ts
 import { Effect, Schema } from "effect";
-import { Zart } from "@zart/effect";
+import { Zart } from "zart-ts";
 
 const OrderInput = Schema.Struct({
   orderId: Schema.String,
@@ -408,7 +408,7 @@ const processOrder = Zart.durable(
 </Tabs>
 
 <Aside type="tip">
-In Rust, the macro (`#[zart_durable]`) generates the same `DurableExecution` impl as the trait approach. In TypeScript (`@zart/effect`), Effect's `Effect.catch` / `Effect.catchTag` handles workflow-level recovery directly in the Effect error channel.
+In Rust, the macro (`#[zart_durable]`) generates the same `DurableExecution` impl as the trait approach. In TypeScript (`zart-ts`), Effect's `Effect.catch` / `Effect.catchTag` handles workflow-level recovery directly in the Effect error channel.
 </Aside>
 
 ## The `on_failure` handler
@@ -526,7 +526,7 @@ async def handle_order_failure(
 <TabItem label="TypeScript">
 
 ```ts
-// In @zart/effect, workflow-level recovery is handled directly in the Effect
+// In zart-ts, workflow-level recovery is handled directly in the Effect
 // error channel with Effect.catch / Effect.catchTag:
 const safeWorkflow = (data: typeof OrderInput.Type) =>
   processOrderProgram(data).pipe(

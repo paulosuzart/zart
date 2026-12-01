@@ -88,11 +88,17 @@ jobs:
           name: bindings-${{ matrix.target }}
           path: bindings/typescript/*.node
 
+  # Trusted publishing (OIDC): register this workflow filename on each npm package
+  # (zart-ts plus every zart-ts-<platform> package). GitHub environment name: npm.
+  # @napi-rs/cli 2.18.4: create-npm-dir, artifacts, prepublish.
   publish:
     name: Publish to npm
     needs: build
     runs-on: ubuntu-latest
     environment: npm
+    permissions:
+      id-token: write
+      contents: read
     steps:
       - uses: actions/checkout@v4
 
@@ -104,16 +110,24 @@ jobs:
           cache: 'npm'
           cache-dependency-path: bindings/typescript/package-lock.json
 
+      - name: Install npm CLI with trusted publishing support
+        run: npm install -g npm@^11.5.1
+
+      - name: Show npm and node versions
+        run: |
+          node --version
+          npm --version
+
       - name: Install dependencies
         working-directory: bindings/typescript
         run: npm ci
 
-      - name: Typecheck, lint, and build TypeScript
+      - name: Lint, build, and typecheck TypeScript
         working-directory: bindings/typescript
         run: |
-          npm run typecheck
           npm run lint
           npm run build
+          npm run typecheck
 
       - name: Download all native artifacts
         uses: actions/download-artifact@v4
@@ -125,7 +139,7 @@ jobs:
       - name: Prepare npm platform packages
         working-directory: bindings/typescript
         run: |
-          npx napi create-npm-dir
+          npx napi create-npm-dir -t .
           npx napi artifacts -d artifacts
 
       - name: Dry-run publish
@@ -135,9 +149,13 @@ jobs:
           npx napi prepublish -t npm --dry-run --skip-gh-release
           npm pack --dry-run
 
-      - name: Publish to npm
+      # napi prepublish publishes each platform package; npm publish publishes the root.
+      # Trusted publishing mints provenance automatically; --provenance is explicit.
+      - name: Publish platform packages and root to npm
         if: ${{ !inputs.dry_run }}
         working-directory: bindings/typescript
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: npx napi prepublish -t npm --skip-gh-release
+          NPM_CONFIG_PROVENANCE: 'true'
+        run: |
+          npx napi prepublish -t npm --skip-gh-release
+          npm publish --access public --provenance

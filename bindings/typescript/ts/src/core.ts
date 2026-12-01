@@ -10,13 +10,13 @@ import type { NativeDispatcher, NativeExecutionInfo } from "./native.js";
 export class ZartWorkflow extends Context.Service<
 	ZartWorkflow,
 	{ readonly dispatcher: NativeDispatcher }
->()("@zart/effect/ZartWorkflow") {}
+>()("zart-ts/ZartWorkflow") {}
 
 /** Service available inside both `Zart.durable` bodies and `Zart.step` functions. */
 export class ZartContext extends Context.Service<
 	ZartContext,
 	NativeExecutionInfo
->()("@zart/effect/ZartContext") {}
+>()("zart-ts/ZartContext") {}
 
 /** Run an Effect using the `ZartWorkflow` dispatcher from context. */
 export const withWorkflow = <A, E>(

@@ -54,7 +54,7 @@ export class TrxHandle {
 
 /** Zart-Managed transaction service provided inside `Zart.step` when `NativeTrx` is present. */
 export class ZartTrx extends Context.Service<ZartTrx, TrxHandle>()(
-	"@zart/effect/ZartTrx",
+	"zart-ts/ZartTrx",
 ) {}
 
 const withTrx = <A>(
@@ -100,7 +100,7 @@ export interface TrxProvider<S extends TrxSession = TrxSession> {
 export class TrxSessionService extends Context.Service<
 	TrxSessionService,
 	TrxSession
->()("@zart/effect/TrxSession") {}
+>()("zart-ts/TrxSession") {}
 
 /**
  * Execute `use` inside a `TrxProvider` session using `Effect.acquireUseRelease`:

@@ -3,7 +3,7 @@ title: TypeScript Bindings (Effect v4)
 description: Durable execution for TypeScript and Effect v4 powered by Zart's Rust runtime.
 ---
 
-Zart's TypeScript bindings (`@zart/effect`) bring durable, crash-proof workflows to Node.js and Effect v4 (`effect@^4.1.4`) via a native N-API extension backed by Zart's Rust + PostgreSQL runtime.
+Zart's TypeScript bindings (`zart-ts`) bring durable, crash-proof workflows to Node.js and Effect v4 (`effect@^4.1.4`) via a native N-API extension backed by Zart's Rust + PostgreSQL runtime.
 
 ## Prerequisites & Installation
 
@@ -31,7 +31,7 @@ import {
   Retry,
   WorkerBuilder,
   Zart,
-} from "@zart/effect";
+} from "zart-ts";
 
 const OnboardingInput = Schema.Struct({
   userId: Zart.UuidString,

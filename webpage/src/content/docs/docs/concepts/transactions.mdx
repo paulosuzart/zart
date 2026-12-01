@@ -100,7 +100,7 @@ async def register_user(
 
 ```ts
 import { Effect } from "effect";
-import { DurableScheduler, PgBackend } from "@zart/effect";
+import { DurableScheduler, PgBackend } from "zart-ts";
 
 const registerUser = (
   backend: PgBackend,
@@ -303,7 +303,7 @@ async def deduct_balance(account_id: str, amount: int, trx: zart.Trx) -> int:
 
 ```ts
 import { Effect } from "effect";
-import { Zart } from "@zart/effect";
+import { Zart } from "zart-ts";
 
 const deductBalance = Zart.step("deduct-balance", (accountId: string, amount: number) =>
   Effect.gen(function* () {

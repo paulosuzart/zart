@@ -3,7 +3,7 @@ title: TypeScript Transactions
 description: Atomic step transactions, Effect SQL integration, and transactional scheduling in TypeScript.
 ---
 
-Zart's TypeScript bindings (`@zart/effect`) support **transactional scheduling** (`backend.withTransaction` + `scheduler.startInTx`), **Zart-managed step transactions** (`Zart.Trx` and `ZartSqlClientLive` from `effect/sql`), and **user-managed transaction providers** (`TrxProvider`).
+Zart's TypeScript bindings (`zart-ts`) support **transactional scheduling** (`backend.withTransaction` + `scheduler.startInTx`), **Zart-managed step transactions** (`Zart.Trx` and `ZartSqlClientLive` from `effect/sql`), and **user-managed transaction providers** (`TrxProvider`).
 
 ## Transactional Scheduling (`backend.withTransaction` + `scheduler.startInTx`)
 
@@ -36,7 +36,7 @@ By default (`opts?.trx !== false`), every `Zart.step` opens a `NativeTrx` and pr
 
 ```ts
 import { Effect } from "effect";
-import { Zart } from "@zart/effect";
+import { Zart } from "zart-ts";
 
 const deductBalance = Zart.step("deduct-balance", (userId: string, amount: number) =>
   Effect.gen(function* () {
@@ -66,7 +66,7 @@ Inside any `Zart.step`, Zart automatically provides a `SqlClient.SqlClient` laye
 ```ts
 import { Effect } from "effect";
 import { SqlClient } from "effect/sql";
-import { Zart } from "@zart/effect";
+import { Zart } from "zart-ts";
 
 const insertItem = Zart.step("insert-item", (id: number, name: string) =>
   Effect.gen(function* () {
@@ -87,7 +87,7 @@ If you use an external database client or ORM (such as `pg`, Drizzle, or Prisma)
 
 ```ts
 import { Effect } from "effect";
-import { WorkerBuilder, Zart, type TrxProvider } from "@zart/effect";
+import { WorkerBuilder, Zart, type TrxProvider } from "zart-ts";
 
 const makePoolProvider = (pool: {
   connect: () => Promise<{

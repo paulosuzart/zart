@@ -90,7 +90,8 @@ jobs:
           command: build
           target: ${{ matrix.target }}
           manylinux: ${{ matrix.manylinux }}
-          args: --release --out dist -i python3.15
+          # Version selector (not a PATH binary name) so manylinux, macOS, and Windows agree.
+          args: --release --out dist -i 3.15
 
       - name: Upload wheel artifact
         uses: actions/upload-artifact@v4
@@ -98,6 +99,8 @@ jobs:
           name: wheels-${{ matrix.name }}
           path: bindings/python/dist/*.whl
 
+  # Trusted publishing (OIDC): register this workflow for PyPI project zart-py.
+  # GitHub environment name: pypi.
   publish:
     name: Publish to PyPI
     needs: build

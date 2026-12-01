@@ -45,7 +45,7 @@ async def send_welcome_email(user_email: str) -> None:
 
 ```ts
 import { Effect } from "effect";
-import { Zart } from "@zart/effect";
+import { Zart } from "zart-ts";
 
 const sendWelcomeEmail = Zart.step("send-welcome-email", (userEmail: string) =>
   Effect.tryPromise(() => mailer.send(userEmail, "Welcome to Zart!")),
